@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.autotube.car"
+    namespace = "com.autodrive.tube"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.autotube.car"
+        applicationId = "com.autodrive.tube"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -47,6 +47,5 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.webkit:webkit:1.11.0")
-    implementation("androidx.car.app:app:1.4.0")
     implementation("androidx.media:media:1.7.0")
 }
