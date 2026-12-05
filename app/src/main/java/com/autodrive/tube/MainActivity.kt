@@ -284,19 +284,25 @@ class MainActivity : AppCompatActivity(), MediaBridgeHub.WebCommandListener {
         @JavascriptInterface
         fun openPhoneDialer() {
             runOnUiThread {
-                startActivity(Intent(Intent.ACTION_DIAL))
+                try {
+                    startActivity(Intent(Intent.ACTION_DIAL))
+                } catch (_: Exception) {
+                }
             }
         }
 
         @JavascriptInterface
         fun openExternalMaps(query: String) {
             runOnUiThread {
-                val uri = if (query.isNotBlank()) {
-                    Uri.parse("geo:0,0?q=" + Uri.encode(query))
-                } else {
-                    Uri.parse("geo:0,0")
+                try {
+                    val uri = if (query.isNotBlank()) {
+                        Uri.parse("geo:0,0?q=" + Uri.encode(query))
+                    } else {
+                        Uri.parse("geo:0,0")
+                    }
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (_: Exception) {
                 }
-                startActivity(Intent(Intent.ACTION_VIEW, uri))
             }
         }
 

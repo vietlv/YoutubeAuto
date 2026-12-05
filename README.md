@@ -4,8 +4,8 @@
 **Không cần KingInstaller, không cần phụ thuộc ứng dụng Android Auto của Google.**
 
 ## 1. Biên dịch ra file APK
-* Đẩy thư mục này lên GitHub -> vào tab **Actions** chạy **Build AutoDriveTube Android APK** để tải về file `app-debug.apk`.
-* Hoặc mở trực tiếp trong **Android Studio** và chạy `gradle assembleDebug`.
+* Đẩy **toàn bộ nội dung bên trong thư mục `AutoDriveTube-Android`** (bao gồm `.github/`, `app/`, `build.gradle.kts`, `settings.gradle.kts`) lên repository GitHub -> vào tab **Actions** chạy **Build AutoDriveTube Android APK** để tải về file `app-debug.apk`.
+* Hoặc mở trực tiếp thư mục này trong **Android Studio** và chạy `gradle assembleDebug`.
 
 ## 2. Cài đặt và sử dụng trực tiếp trên xe
 1. Cài thẳng file `app-debug.apk` lên **Màn hình Android ô tô / Android Box / Điện thoại hoặc Máy tính bảng gắn xe** (chỉ cần chạm file APK và chọn Cài đặt).

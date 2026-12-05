@@ -18,16 +18,39 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses and ensure SDK 34
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+      - name: Locate Gradle project and build Debug APK
+        id: build_apk
+        run: |
+          if [ -f "settings.gradle.kts" ]; then
+            PROJECT_DIR="."
+          elif [ -f "AutoDriveTube-Android/settings.gradle.kts" ]; then
+            PROJECT_DIR="AutoDriveTube-Android"
+          else
+            SETTINGS_PATH="$(find . -maxdepth 3 -name 'settings.gradle.kts' | head -n 1)"
+            if [ -z "$SETTINGS_PATH" ]; then
+              echo "Khong tim thay settings.gradle.kts trong repository."
+              exit 1
+            fi
+            PROJECT_DIR="$(dirname "$SETTINGS_PATH")"
+          fi
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          gradle -p "$PROJECT_DIR" assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AutoDriveTube-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ steps.build_apk.outputs.project_dir }}/app/build/outputs/apk/debug/app-debug.apk
